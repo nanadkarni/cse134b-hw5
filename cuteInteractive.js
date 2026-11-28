@@ -19,6 +19,8 @@
     }
 
       button.addEventListener("click", async () => {
+          this.statusZone.textContent = "Loading...";
+          button.toggleAttribute('disabled');
           const fact = await loadFact();
           const message = document.createElement("p");
           message.textContent = "Congratulations! You found the secret button!";
@@ -26,6 +28,9 @@
           factoid.textContent = `HEY DID YOU KNOW: ${fact}`;
           this.messages.appendChild(message);
           this.messages.appendChild(factoid);
+
+          this.statusZone.textContent = "";
+          button.toggleAttribute('disabled');
       });
     }
   
